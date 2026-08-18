@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE configuration
+        PUBLIC "-//mybatis.org//DTD Config 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-config.dtd">
+<configuration>
+    <properties resource="jdbc.properties"></properties>
+
+    <settings>
+        <setting name="cacheEnabled" value="true"/>
+    </settings>
+
+    <typeAliases>
+        <package name="com.tianshi.entity"/>
+    </typeAliases>
+
+    <environments default="mysql_conn">
+        <!--环境配置（可配置多个）：-->
+        <!--id：此环境的唯一标识（自定义）-->
+        <environment id="mysql_conn">
+            <!--事务控制方式：-->
+            <!--type="JDBC" ：手动控制事务-->
+            <!--type="MANAGED"：委托其他框架进行控制-->
+            <transactionManager type="JDBC"/>
+            <!--数据库链接配置：-->
+            <!--type="POOLED"：使用连接池-->
+            <!--type="UNPOOLED:不使用连接池"-->
+            <dataSource type="POOLED">
+                <!--链接参数-->
+                <property name="driver" value="${driverClassName}"/>
+                <!-- 注意将链接参数中的&符号替换为&amp; -->
+                <property name="url" value="${url}"/>
+                <property name="username" value="${username}"/>
+                <property name="password" value="${password}"/>
+            </dataSource>
+        </environment>
+    </environments>
+    <mappers>
+        <package name="com.tianshi.Dao"/>
+    </mappers>
+
+</configuration>

@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper
+        PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+
+<mapper namespace="com.tianshi.Dao.AccountDao">
+
+    <resultMap id="accountResultMap" type="com.tianshi.entity.Account">
+        <id property="id" column="id"/>
+        <result property="balance" column="balance"/>
+        <result property="userId" column="user_id"/>
+
+        <collection property="user" javaType="java.util.List" ofType="com.tianshi.entity.User">
+            <id property="id" column="id"/>
+            <result property="username" column="username"/>
+            <result property="password" column="password"/>
+        </collection>
+    </resultMap>
+
+    <insert id="addAcount" parameterType="com.tianshi.entity.Account">
+        INSERT INTO account (balance,user_id)
+        VALUES (#{account.balance}, #{account.userId})
+    </insert>
+
+    <sql id="selectAll">
+        SELECT id,balance,user_id FROM account
+    </sql>
+
+    <select id="selectMyAccount" resultMap="accountResultMap">
+        SELECT a1.id , a1.user_id , u1.username, a1.balance ,u1.`password` FROM account a1 LEFT JOIN `user` u1 on a1.user_id = u1.id
+        where user_id = #{userId}
+    </select>
+</mapper>
